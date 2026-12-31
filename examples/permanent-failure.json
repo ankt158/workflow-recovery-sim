@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "tasks": [
+    {"id": "extract", "max_attempts": 2, "fail_until": 2},
+    {"id": "transform", "depends_on": ["extract"]},
+    {"id": "publish", "depends_on": ["transform"]},
+    {"id": "healthcheck"}
+  ]
+}

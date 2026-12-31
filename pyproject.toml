@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workflow-recovery-sim"
+version = "1.0.0"
+description = "Deterministic offline DAG execution and checkpoint recovery simulator"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+
+[project.scripts]
+workflow-recovery = "workflow_recovery.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["workflow_recovery*"]

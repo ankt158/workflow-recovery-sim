@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "tasks": [
+    {"id": "extract"},
+    {"id": "validate", "depends_on": ["extract"], "max_attempts": 3, "fail_until": 1},
+    {"id": "enrich", "depends_on": ["validate"], "max_attempts": 3, "fail_until": 2},
+    {"id": "publish", "depends_on": ["enrich"]},
+    {"id": "audit", "depends_on": ["extract"]}
+  ]
+}
